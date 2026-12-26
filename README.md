@@ -2,9 +2,13 @@
 
 HADOC Sub is a Windows desktop subtitle studio that can generate subtitles directly from videos and translate English SRT files into Sinhala.
 
-## Version 1.7.5
+## Version 1.7.6
 
-Version 1.7.5 fixes Test API to send a real English-to-Sinhala test through the same provider-specific translation and response-validation path used for subtitle batches. It adds an optional per-user Windows File Explorer context-menu command, **Translate via HADOC Sub**, for SRT and supported video files. Selecting an SRT opens it and starts/resumes translation; selecting a video opens it and starts Groq Whisper subtitle generation. The context-menu option can be installed or removed from the app without administrator rights. App icon and compressed FFmpeg packaging remain included.
+Version 1.7.6 adds the in-app Promo reward dialog and fixes Test API to send a real English-to-Sinhala test through the same provider-specific translation and response-validation path used for subtitle batches. It adds an optional per-user Windows File Explorer context-menu command, **Translate via HADOC Sub**, for SRT and supported video files. Selecting an SRT opens it and starts/resumes translation; selecting a video opens it and starts Groq Whisper subtitle generation. The context-menu option can be installed or removed from the app without administrator rights. App icon and compressed FFmpeg packaging remain included.
+
+### Promo rewards
+
+The main window has a **Promo** button. It displays the HADOC Sub reward code `HSub-7486` and **250 Gems**, lets users copy the code, and opens the KyZer Gems shop so they can sign in and redeem it.
 
 ### Generate Sinhala subtitles from a video
 

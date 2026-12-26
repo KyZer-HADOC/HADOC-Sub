@@ -24,7 +24,11 @@ from tkinter import filedialog, messagebox, ttk
 
 import customtkinter as ctk
 
-VERSION = "1.7.5"
+VERSION = "1.7.6"
+
+PROMO_CODE = "HSub-7486"
+PROMO_GEMS = 250
+PROMO_SHOP_URL = "https://kyzerhadoc.netlify.app/shop.html"
 
 VIDEO_FILE_EXTENSIONS = (
     ".mp4", ".mkv", ".avi", ".mov", ".m4v", ".webm", ".wmv", ".flv",
@@ -573,6 +577,116 @@ class HadocSub:
             font=ctk.CTkFont(family=FONT, size=13), show=show
         )
 
+    def show_promo(self):
+        """Show the HADOC Sub promo reward and link to the KyZer Gems shop."""
+        dialog_width, dialog_height = 470, 455
+        dialog = ctk.CTkToplevel(self.root)
+        dialog.title("HADOC Sub • Promo Rewards")
+        dialog.geometry(f"{dialog_width}x{dialog_height}")
+        dialog.resizable(False, False)
+        dialog.configure(fg_color=BG)
+        dialog.transient(self.root)
+
+        # Center the promo window over the main application.
+        self.root.update_idletasks()
+        x = self.root.winfo_rootx() + max(0, (self.root.winfo_width() - dialog_width) // 2)
+        y = self.root.winfo_rooty() + max(0, (self.root.winfo_height() - dialog_height) // 2)
+        dialog.geometry(f"+{x}+{y}")
+
+        card = ctk.CTkFrame(
+            dialog, fg_color=PANEL, corner_radius=18,
+            border_width=1, border_color=BORDER
+        )
+        card.pack(fill="both", expand=True, padx=18, pady=18)
+
+        self.make_label(card, "💎  HADOC SUB PROMO", TEXT, 21, "bold").pack(
+            pady=(24, 5)
+        )
+        self.make_label(
+            card, "Your app reward is ready to redeem.", MUTED, 12
+        ).pack(pady=(0, 18))
+
+        code_card = ctk.CTkFrame(
+            card, fg_color=PANEL_3, corner_radius=13,
+            border_width=1, border_color=BORDER
+        )
+        code_card.pack(fill="x", padx=22, pady=(0, 12))
+        self.make_label(
+            code_card, "PROMO CODE", MUTED, 10, "bold"
+        ).pack(pady=(14, 3))
+        self.make_label(
+            code_card, PROMO_CODE, ACCENT_HOVER, 25, "bold"
+        ).pack(pady=(0, 14))
+
+        reward_card = ctk.CTkFrame(
+            card, fg_color="#12251f", corner_radius=13,
+            border_width=1, border_color="#254536"
+        )
+        reward_card.pack(fill="x", padx=22, pady=(0, 14))
+        self.make_label(
+            reward_card, f"+{PROMO_GEMS} GEMS", GREEN, 25, "bold"
+        ).pack(pady=(12, 2))
+        self.make_label(
+            reward_card, "HADOC Sub reward", "#b3c8bc", 10
+        ).pack(pady=(0, 12))
+
+        self.make_label(
+            card,
+            "Sign in to your KyZer account on the shop page, then redeem this promo code to claim your Gems.",
+            MUTED, 11, anchor="center", justify="center", wraplength=390
+        ).pack(padx=25, pady=(0, 15))
+
+        actions = ctk.CTkFrame(card, fg_color="transparent")
+        actions.pack(fill="x", padx=22, pady=(0, 12))
+        actions.grid_columnconfigure((0, 1), weight=1)
+        self.make_button(
+            actions, "Copy Code",
+            lambda: self.copy_promo_code(dialog),
+            height=42
+        ).grid(row=0, column=0, sticky="ew", padx=(0, 5))
+        self.make_button(
+            actions, "Redeem Gems  ↗",
+            lambda: self.open_promo_shop(dialog),
+            primary=True, height=42
+        ).grid(row=0, column=1, sticky="ew", padx=(5, 0))
+
+        self.make_button(
+            card, "Close", dialog.destroy, height=34, width=110
+        ).pack(pady=(0, 13))
+
+        dialog.protocol("WM_DELETE_WINDOW", dialog.destroy)
+        dialog.grab_set()
+        dialog.focus_force()
+
+    def copy_promo_code(self, dialog=None):
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(PROMO_CODE)
+            self.root.update_idletasks()
+            messagebox.showinfo(
+                "Promo code copied",
+                "HADOC Sub promo code copied to the clipboard.",
+                parent=dialog or self.root
+            )
+        except tk.TclError as exc:
+            messagebox.showerror(
+                "Copy failed", str(exc), parent=dialog or self.root
+            )
+
+    def open_promo_shop(self, dialog=None):
+        try:
+            opened = webbrowser.open(PROMO_SHOP_URL, new=2)
+            if not opened:
+                messagebox.showwarning(
+                    "Could not open shop",
+                    "Please open this address in your browser:\\n" + PROMO_SHOP_URL,
+                    parent=dialog or self.root
+                )
+        except Exception as exc:
+            messagebox.showerror(
+                "Could not open shop", str(exc), parent=dialog or self.root
+            )
+
     def open_settings(self):
         if self.busy:
             messagebox.showinfo("Translation in progress", "Finish the current translation before changing API settings.")
@@ -972,7 +1086,8 @@ class HadocSub:
         title_area.grid(row=0, column=0, sticky="w")
         self.make_label(title_area, "Subtitle Studio", TEXT, 27, "bold").pack(anchor="w")
         self.make_label(title_area, "Generate subtitles from video, translate, review and export.", MUTED, 12).pack(anchor="w", pady=(4, 0))
-        self.make_button(top, "⚙  Settings", self.open_settings, height=39, width=125).grid(row=0, column=1, sticky="e")
+        self.make_button(top, "💎  Promo", self.show_promo, height=39, width=112).grid(row=0, column=1, sticky="e", padx=(0, 8))
+        self.make_button(top, "⚙  Settings", self.open_settings, height=39, width=125).grid(row=0, column=2, sticky="e")
 
         body = ctk.CTkFrame(content, fg_color="transparent")
         body.grid(row=1, column=0, sticky="nsew")
