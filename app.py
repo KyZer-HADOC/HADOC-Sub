@@ -638,7 +638,8 @@ class HadocSub:
 
         actions = ctk.CTkFrame(card, fg_color="transparent")
         actions.pack(fill="x", padx=22, pady=(0, 12))
-        actions.grid_columnconfigure((0, 1), weight=1)
+        actions.grid_columnconfigure(0, weight=1)
+        actions.grid_columnconfigure(1, weight=1)
         self.make_button(
             actions, "Copy Code",
             lambda: self.copy_promo_code(dialog),
@@ -679,7 +680,7 @@ class HadocSub:
             if not opened:
                 messagebox.showwarning(
                     "Could not open shop",
-                    "Please open this address in your browser:\\n" + PROMO_SHOP_URL,
+                    "Please open this address in your browser:\n" + PROMO_SHOP_URL,
                     parent=dialog or self.root
                 )
         except Exception as exc:
